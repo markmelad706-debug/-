@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>باقات WE - مارك ميلاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --bg-deep:#0d0221;
+    --purple:#8b2fd1;
+    --violet:#6a1fb8;
+    --magenta:#c026d3;
+    --text:#f3eefc;
+    --muted:#b8a9d9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Tajawal', sans-serif;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(139,47,209,0.35), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(192,38,211,0.18), transparent 60%),
+      var(--bg-deep);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .container{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:28px 24px 10px;
+    max-width:1100px; margin:0 auto;
+  }
+  .logo{font-size:1.8rem; font-weight:900; letter-spacing:1px;}
+  .admin-link{
+    background:none; border:1px solid rgba(184,169,217,0.3);
+    color:var(--muted); font-family:inherit; font-size:0.8rem;
+    padding:8px 16px; border-radius:999px; cursor:pointer;
+  }
+  .admin-link:hover{border-color:var(--magenta); color:var(--text);}
+
+  .hero{padding:20px 24px 40px; max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:40px;}
+  .hero-copy{flex:1; min-width:280px;}
+  .hero h1{font-size:clamp(2.1rem, 5vw, 3.4rem); line-height:1.15; font-weight:900;}
+  .hero h1 span{display:block; background:linear-gradient(90deg, var(--purple), var(--magenta)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .tagline{display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:10px 22px; border:1px solid rgba(192,38,211,0.5); border-radius:999px; color:var(--muted); font-size:0.95rem;}
+  .tagline::before{content:"•"; color:var(--magenta); font-size:1.2rem;}
+  .features{display:flex; gap:28px; flex-wrap:wrap; margin-top:34px;}
+  .feature{display:flex; align-items:center; gap:10px; color:var(--muted); font-size:0.92rem;}
+  .feature .icon{width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg, var(--purple), var(--violet)); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .phone-visual{flex:0 0 220px; display:flex; justify-content:center;}
+  .phone{width:170px; height:340px; border-radius:32px; background:linear-gradient(160deg, #1e0a4a, #3a0f6b 55%, #7a1fd1); border:3px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:2.2rem; font-weight:900; box-shadow:0 30px 80px rgba(139,47,209,0.5), 0 0 0 8px rgba(139,47,209,0.06); position:relative;}
+  .phone::after{content:""; position:absolute; inset:-40px; border-radius:50%; border:1px solid rgba(192,38,211,0.25); z-index:-1;}
+
+  .packages-title{text-align:center; font-size:1.6rem; font-weight:700; margin:10px 0 8px;}
+  .packages-sub{text-align:center; color:var(--muted); font-size:0.9rem; margin-bottom:30px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:16px; padding:0 24px 20px; max-width:1100px; margin:0 auto;}
+  .card{background:linear-gradient(160deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border:1px solid var(--card-color, rgba(139,47,209,0.4)); border-radius:18px; padding:22px 16px 20px; text-align:center; cursor:pointer; transition:transform 0.2s ease, box-shadow 0.2s ease;}
+  .card:hover{transform:translateY(-4px); box-shadow:0 12px 30px rgba(139,47,209,0.25);}
+  .card .badge{width:44px; height:44px; border-radius:50%; margin:0 auto 12px; background:var(--card-color); display:flex; align-items:center; justify-content:center; font-size:1.2rem;}
+  .card .name{font-size:0.95rem; font-weight:700; color:var(--muted); margin-bottom:10px;}
+  .card .gb{font-size:2.4rem; font-weight:900; line-height:1;}
+  .card .gb-label{font-size:0.85rem; color:var(--muted); margin-bottom:10px;}
+  .card .mins{font-size:0.85rem; color:var(--muted); padding-top:10px; margin-top:8px; border-top:1px solid rgba(255,255,255,0.1);}
+  .card .price{margin-top:14px; display:inline-block; padding:9px 20px; border-radius:999px; font-weight:900; font-size:1.05rem; background:var(--card-color); color:#fff;}
+  .card .order-hint{display:block; margin-top:10px; font-size:0.78rem; color:var(--muted);}
+
+  .pay-section{max-width:1100px; margin:20px auto 0; padding:0 24px;}
+  .pay-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px;}
+  .pay-card{background:rgba(255,255,255,0.03); border:1px solid rgba(139,47,209,0.4); border-radius:20px; padding:26px; text-align:center;}
+  .pay-card h3{font-size:1.05rem; margin-bottom:6px;}
+  .pay-card p.desc{color:var(--muted); font-size:0.85rem; margin-bottom:16px;}
+  .qr-box{background:#fff; display:inline-block; padding:14px; border-radius:14px;}
+  .qr-box img, .qr-box canvas{display:block;}
+  .handle-tag{margin-top:14px; font-weight:700; color:var(--text); direction:ltr; font-size:0.95rem;}
+  .copy-btn{margin-top:10px; background:none; border:1px solid rgba(192,38,211,0.5); color:var(--muted); font-family:inherit; padding:7px 18px; border-radius:999px; cursor:pointer; font-size:0.82rem;}
+  .copy-btn:hover{color:var(--text); border-color:var(--magenta);}
+
+  .contact-bar{max-width:1100px; margin:40px auto 30px; padding:22px 30px; border:1px solid rgba(192,38,211,0.4); border-radius:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;}
+  .contact-info{display:flex; align-items:center; gap:16px;}
+  .call-icon{width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg, var(--purple), var(--magenta)); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0;}
+  .contact-info .label{color:var(--muted); font-size:0.85rem; margin-bottom:4px;}
+  .contact-info .name{font-weight:700; font-size:1.1rem;}
+  .contact-info .phone-num{color:var(--magenta); font-weight:900; font-size:1.15rem; letter-spacing:0.5px;}
+  .contact-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .btn{padding:12px 24px; border:none; border-radius:999px; font-weight:700; text-decoration:none; font-size:0.95rem; display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-family:inherit;}
+  .btn-call{background:linear-gradient(90deg, var(--purple), var(--violet)); color:#fff;}
+  .btn-whatsapp{background:#25D366; color:#08331b;}
+  .footer-logo{font-size:1.6rem; font-weight:900;}
+  footer.note{text-align:center; color:var(--muted); font-size:0.8rem; padding:10px 24px 40px;}
+
+  .overlay{position:fixed; inset:0; background:rgba(5,1,15,0.75); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:100; padding:20px;}
+  .overlay.active{display:flex;}
+  .modal{background:#160736; border:1px solid rgba(139,47,209,0.5); border-radius:22px; padding:28px; max-width:440px; width:100%; max-height:85vh; overflow-y:auto; position:relative;}
+  .modal h3{font-size:1.2rem; margin-bottom:4px;}
+  .modal .modal-sub{color:var(--muted); font-size:0.85rem; margin-bottom:20px;}
+  .modal .close-x{position:absolute; top:16px; left:16px; background:none; border:none; color:var(--muted); font-size:1.3rem; cursor:pointer;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:0.85rem; color:var(--muted); margin-bottom:6px;}
+  .field input, .field select{width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(184,169,217,0.3); background:rgba(255,255,255,0.04); color:var(--text); font-family:inherit; font-size:0.95rem;}
+  .field input:focus, .field select:focus{outline:2px solid var(--magenta); border-color:transparent;}
+  .modal-submit{width:100%; padding:14px; border:none; border-radius:14px; background:linear-gradient(90deg, var(--purple), var(--magenta)); color:#fff; font-weight:900; font-size:1rem; cursor:pointer; margin-top:6px; font-family:inherit;}
+  .modal-submit:disabled{opacity:0.6; cursor:wait;}
+  .status-msg{font-size:0.85rem; margin-top:10px; text-align:center; min-height:18px;}
+  .status-msg.error{color:#ff8fa3;}
+  .status-msg.success{color:#7ce8b0;}
+
+  .success-box{text-align:center; padding:10px 0 4px;}
+  .success-box .check{width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg, var(--purple), var(--magenta)); display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 14px;}
+  .success-actions{display:flex; flex-direction:column; gap:10px; margin-top:18px;}
+
+  .orders-list{margin-top:16px; display:flex; flex-direction:column; gap:10px;}
+  .order-row{background:rgba(255,255,255,0.04); border:1px solid rgba(139,47,209,0.3); border-radius:14px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+  .order-row .who{font-weight:700; font-size:0.92rem;}
+  .order-row .pkg{color:var(--magenta); font-weight:900; font-size:0.9rem;}
+  .order-row .meta{color:var(--muted); font-size:0.75rem; width:100%;}
+  .orders-empty{color:var(--muted); text-align:center; padding:30px 0; font-size:0.9rem;}
+  .orders-toolbar{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;}
+  .refresh-btn{background:none; border:1px solid rgba(192,38,211,0.5); color:var(--muted); padding:8px 16px; border-radius:999px; font-family:inherit; cursor:pointer; font-size:0.82rem;}
+
+  @media (max-width:720px){
+    .hero{flex-direction:column-reverse; text-align:center;}
+    .features{justify-content:center;}
+    .contact-bar{flex-direction:column; text-align:center;}
+    .contact-info{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">we</div>
+  <button class="admin-link" id="adminBtn">لوحة الطلبات</button>
+</header>
+
+<section class="hero container">
+  <div class="hero-copy">
+    <h1>أقوى باقات<span>للموبايل</span></h1>
+    <div class="tagline">باقات تناسب كل احتياجاتك</div>
+    <div class="features">
+      <div class="feature"><div class="icon">🌐</div>الميجا بميجا لكل المواقع</div>
+      <div class="feature"><div class="icon">📞</div>الدقيقة بدقيقة لكل الشبكات</div>
+      <div class="feature"><div class="icon">📅</div>مدة الباقة شهر كامل</div>
+    </div>
+  </div>
+  <div class="phone-visual"><div class="phone">we</div></div>
+</section>
+
+<h2 class="packages-title">اختار الباقة اللي تناسبك</h2>
+<p class="packages-sub">دوس على الباقة عشان تطلبها دلوقتي</p>
+
+<div class="grid" id="packagesGrid"></div>
+
+<div class="pay-section">
+  <div class="pay-grid">
+    <div class="pay-card">
+      <h3>ادفع عن طريق InstaPay</h3>
+      <p class="desc">اعمل سكان للـ QR وحوّل قيمة الباقة</p>
+      <div class="qr-box" id="instapayQr"></div>
+      <div class="handle-tag">markmelad706@instapay</div>
+      <button class="copy-btn" onclick="copyText('markmelad706@instapay', this)">نسخ اليوزر</button>
+    </div>
+    <div class="pay-card">
+      <h3>شارك الصفحة</h3>
+      <p class="desc">اعمل سكان للـ QR ده عشان تفتح نفس الصفحة</p>
+      <div class="qr-box" id="pageQr"></div>
+      <button class="copy-btn" onclick="copyPageLink(this)">نسخ الرابط</button>
+    </div>
+  </div>
+</div>
+
+<div class="contact-bar container">
+  <div class="contact-info">
+    <div class="call-icon">📞</div>
+    <div>
+      <div class="label">للتواصل والاشتراك</div>
+      <div class="name">مارك ميلاد</div>
+      <div class="phone-num">01283944894</div>
+    </div>
+  </div>
+  <div class="contact-actions">
+    <a class="btn btn-call" href="tel:01283944894">اتصل الآن</a>
+    <a class="btn btn-whatsapp" href="https://wa.me/201283944894" target="_blank">واتساب</a>
+  </div>
+  <div class="footer-logo">we</div>
+</div>
+
+<footer class="note">© جميع الباقات مقدمة من WE - الاسعار قابلة للتغيير</footer>
+
+<!-- Order Modal -->
+<div class="overlay" id="orderOverlay">
+  <div class="modal">
+    <button class="close-x" onclick="closeOrderModal()">✕</button>
+    <div id="orderFormWrap">
+      <h3 id="orderPkgTitle">طلب باقة</h3>
+      <p class="modal-sub" id="orderPkgSub"></p>
+      <div class="field">
+        <label>الاسم</label>
+        <input type="text" id="orderName" placeholder="اكتب اسمك">
+      </div>
+      <div class="field">
+        <label>رقم الموبايل</label>
+        <input type="tel" id="orderPhone" placeholder="01xxxxxxxxx">
+      </div>
+      <button class="modal-submit" id="submitOrderBtn" onclick="submitOrder()">تأكيد الطلب</button>
+      <div class="status-msg" id="orderStatus"></div>
+    </div>
+    <div id="orderSuccessWrap" style="display:none">
+      <div class="success-box">
+        <div class="check">✓</div>
+        <h3>تم استلام طلبك</h3>
+        <p class="modal-sub" id="successSummary"></p>
+        <p class="modal-sub" style="margin-top:8px">اضغط الزر تحت عشان تبعت الطلب على واتساب وتأكد الاشتراك</p>
+        <div class="success-actions">
+          <a class="btn btn-whatsapp" id="successWhatsapp" target="_blank">أرسل الطلب على واتساب</a>
+          <button class="copy-btn" onclick="closeOrderModal()">تمام، إقفال</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Orders Dashboard Modal -->
+<div class="overlay" id="dashboardOverlay">
+  <div class="modal" style="max-width:560px">
+    <button class="close-x" onclick="closeDashboard()">✕</button>
+    <h3>لوحة الطلبات</h3>
+    <p class="modal-sub">كل الطلبات اللي وصلت من العملاء</p>
+    <div class="orders-toolbar">
+      <button class="refresh-btn" onclick="loadOrders()">تحديث</button>
+      <span class="modal-sub" id="ordersCount"></span>
+    </div>
+    <div class="orders-list" id="ordersList"></div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "4894";
+const INSTAPAY_HANDLE = "markmelad706@instapay";
+const SELLER_WHATSAPP = "201283944894";
+
+const packages = [
+  {id:"we_go", name:"WE GO", gb:10, mins:1200, price:190, color:"#8b2fd1", icon:"🚀"},
+  {id:"we_plus", name:"WE PLUS", gb:15, mins:1200, price:250, color:"#2b5fd1", icon:"➕"},
+  {id:"we_smart", name:"WE SMART", gb:20, mins:1200, price:290, color:"#0f9e78", icon:"💡"},
+  {id:"we_max", name:"WE MAX", gb:25, mins:1200, price:315, color:"#8b2fd1", icon:"👑"},
+  {id:"we_pro", name:"WE PRO", gb:30, mins:1500, price:350, color:"#d1268f", icon:"⭐"},
+  {id:"we_star", name:"WE STAR", gb:35, mins:1500, price:390, color:"#d1741f", icon:"🌟"},
+  {id:"we_ultra", name:"WE ULTRA", gb:40, mins:1500, price:430, color:"#0f9e78", icon:"⚡"},
+  {id:"we_power", name:"WE POWER", gb:50, mins:1500, price:500, color:"#2b5fd1", icon:"💎"},
+  {id:"we_elite", name:"WE ELITE", gb:55, mins:1500, price:540, color:"#8b2fd1", icon:"🛡️"},
+  {id:"we_prime", name:"WE PRIME", gb:60, mins:1500, price:580, color:"#2b5fd1", icon:"🏅"}
+];
+
+let selectedPackage = null;
+
+function renderPackages(){
+  const grid = document.getElementById('packagesGrid');
+  grid.innerHTML = packages.map(p => `
+    <div class="card" style="--card-color:${p.color}" onclick="openOrderModal('${p.id}')">
+      <div class="badge">${p.icon}</div>
+      <div class="name">${p.name}</div>
+      <div class="gb">${p.gb}</div><div class="gb-label">GB</div>
+      <div class="mins">${p.mins} دقيقة</div>
+      <div class="price">${p.price} ج</div>
+      <span class="order-hint">اطلبها دلوقتي</span>
+    </div>
+  `).join('');
+}
+renderPackages();
+
+function openOrderModal(pkgId){
+  selectedPackage = packages.find(p => p.id === pkgId);
+  document.getElementById('orderFormWrap').style.display = 'block';
+  document.getElementById('orderSuccessWrap').style.display = 'none';
+  document.getElementById('orderPkgTitle').textContent = `طلب باقة ${selectedPackage.name}`;
+  document.getElementById('orderPkgSub').textContent = `${selectedPackage.gb} GB - ${selectedPackage.mins} دقيقة - ${selectedPackage.price} جنيه`;
+  document.getElementById('orderName').value = '';
+  document.getElementById('orderPhone').value = '';
+  document.getElementById('orderStatus').textContent = '';
+  document.getElementById('orderOverlay').classList.add('active');
+}
+function closeOrderModal(){
+  document.getElementById('orderOverlay').classList.remove('active');
+}
+
+function submitOrder(){
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  const statusEl = document.getElementById('orderStatus');
+  const btn = document.getElementById('submitOrderBtn');
+
+  if(!name || !phone){
+    statusEl.textContent = 'من فضلك اكتب الاسم ورقم الموبايل';
+    statusEl.className = 'status-msg error';
+    return;
+  }
+
+  // تحقق بسيط من رقم الموبايل المصري
+  const cleanPhone = phone.replace(/\s|-/g, '');
+  if(!/^01[0125][0-9]{8}$/.test(cleanPhone)){
+    statusEl.textContent = 'رقم الموبايل مش صحيح (مثال: 01xxxxxxxxx)';
+    statusEl.className = 'status-msg error';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'جاري الإرسال...';
+  statusEl.textContent = '';
+
+  const order = {
+    name,
+    phone: cleanPhone,
+    package: selectedPackage.name,
+    price: selectedPackage.price,
+    gb: selectedPackage.gb,
+    mins: selectedPackage.mins,
+    time: new Date().toISOString()
+  };
+
+  // حفظ الطلب في localStorage (يظهر في لوحة الطلبات على نفس الجهاز)
+  try {
+    const key = `order:${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
+    localStorage.setItem(key, JSON.stringify(order));
+  } catch(e) {
+    console.warn('localStorage not available');
+  }
+
+  // رسالة واتساب كاملة
+  const waText = encodeURIComponent(
+`طلب باقة جديد 📦
+
+الباقة: ${selectedPackage.name}
+الجيجا: ${selectedPackage.gb} GB
+الدقايق: ${selectedPackage.mins}
+السعر: ${selectedPackage.price} جنيه
+
+الاسم: ${name}
+رقم الموبايل: ${cleanPhone}
+
+من موقع الباقات`
+  );
+
+  document.getElementById('orderFormWrap').style.display = 'none';
+  document.getElementById('orderSuccessWrap').style.display = 'block';
+  document.getElementById('successSummary').textContent = `باقة ${selectedPackage.name} - ${selectedPackage.price} جنيه`;
+  document.getElementById('successWhatsapp').href = `https://wa.me/${SELLER_WHATSAPP}?text=${waText}`;
+
+  btn.disabled = false;
+  btn.textContent = 'تأكيد الطلب';
+}
+
+document.getElementById('adminBtn').addEventListener('click', () => {
+  const pass = prompt('اكتب كلمة السر عشان تفتح لوحة الطلبات');
+  if(pass === ADMIN_PASSWORD){
+    document.getElementById('dashboardOverlay').classList.add('active');
+    loadOrders();
+  }else if(pass !== null){
+    alert('كلمة السر غلط');
+  }
+});
+function closeDashboard(){
+  document.getElementById('dashboardOverlay').classList.remove('active');
+}
+
+function loadOrders(){
+  const listEl = document.getElementById('ordersList');
+  const countEl = document.getElementById('ordersCount');
+  listEl.innerHTML = '<div class="orders-empty">جاري التحميل...</div>';
+
+  try{
+    const orders = [];
+    for(let i = 0; i < localStorage.length; i++){
+      const key = localStorage.key(i);
+      if(key && key.startsWith('order:')){
+        try{
+          const o = JSON.parse(localStorage.getItem(key));
+          if(o && o.name) orders.push(o);
+        }catch(e){}
+      }
+    }
+
+    if(orders.length === 0){
+      listEl.innerHTML = '<div class="orders-empty">لسه معندكش طلبات<br><small style="opacity:0.7">الطلبات بتيجي على واتساب مباشرة</small></div>';
+      countEl.textContent = '';
+      return;
+    }
+
+    orders.sort((a,b) => new Date(b.time) - new Date(a.time));
+    countEl.textContent = `${orders.length} طلب`;
+    listEl.innerHTML = orders.map(o => `
+      <div class="order-row">
+        <div>
+          <div class="who">${escapeHtml(o.name)} - ${escapeHtml(o.phone)}</div>
+          <div class="meta">${new Date(o.time).toLocaleString('ar-EG')}</div>
+        </div>
+        <div class="pkg">${escapeHtml(o.package)} (${o.price} ج)</div>
+      </div>
+    `).join('');
+  }catch(err){
+    listEl.innerHTML = '<div class="orders-empty">حصل خطأ في تحميل الطلبات</div>';
+  }
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+function copyText(text, btn){
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.textContent;
+    btn.textContent = 'اتنسخ ✓';
+    setTimeout(() => btn.textContent = original, 1500);
+  }).catch(() => alert(text));
+}
+function copyPageLink(btn){
+  copyText(window.location.href, btn);
+}
+
+function renderQrCodes(){
+  // مسح أي QR قديم لو موجود
+  document.getElementById('instapayQr').innerHTML = '';
+  document.getElementById('pageQr').innerHTML = '';
+
+  new QRCode(document.getElementById('instapayQr'), {
+    text: INSTAPAY_HANDLE,
+    width: 160,
+    height: 160,
+    colorDark: "#160736",
+    colorLight: "#ffffff"
+  });
+  new QRCode(document.getElementById('pageQr'), {
+    text: window.location.href,
+    width: 160,
+    height: 160,
+    colorDark: "#160736",
+    colorLight: "#ffffff"
+  });
+}
+window.addEventListener('load', renderQrCodes);
+</script>
+
+</body>
+</html>
